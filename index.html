@@ -37,6 +37,37 @@
       }
 
       #overlay div { white-space: nowrap; }
+
+      #legal {
+        position: fixed;
+        bottom: 1rem;
+        left: 1rem;
+        display: flex;
+        flex-direction: column;
+        border-radius: 6px;
+        font-family: 'Inter', Arial, sans-serif;
+        font-size: 0.75rem;
+        line-height: 1.6;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(4px);
+        color: #fff;
+      }
+
+      #overlay.dark-text ~ #legal {
+        background: rgba(255, 255, 255, 0.25);
+        color: #000;
+      }
+
+      #legal a {
+        padding: 0.375rem 0.75rem;
+        border-radius: 6px;
+        color: inherit;
+      }
+
+      #legal a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
     </style>
   </head>
   <body>
@@ -46,6 +77,10 @@
       <div id="val-rgb">—</div>
       <div id="val-cmyk">—</div>
     </div>
+    <nav id="legal" lang="de">
+      <a href="https://legal.tehwolf.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a>
+      <a href="https://legal.tehwolf.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+    </nav>
     <script>
       function cmykToRgb(c, m, y, k) {
         const r = Math.round(255 * (1 - c / 100) * (1 - k / 100));
